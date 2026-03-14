@@ -4,6 +4,7 @@ import {
   createReceipt,
   validateReceipt,
   deleteReceipt,
+  getReceiptById
 } from '../controllers/receiptController.js'
 import { protect } from '../middleware/authMiddleware.js'
 
@@ -17,6 +18,7 @@ router.route('/:id/validate')
   .put(protect, validateReceipt)
 
 router.route('/:id')
+  .get(protect, getReceiptById)
   .delete(protect, deleteReceipt)
 
 export default router

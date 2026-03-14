@@ -111,5 +111,16 @@ const deleteDelivery = async (req, res) => {
   await delivery.deleteOne()
   res.json({ message: 'Delivery deleted' })
 }
+const getDeliveryById = async (req, res) => {
+  const delivery = await Delivery.findById(req.params.id)
+    .populate('items.product', 'name sku')
 
-export { getDeliveries, createDelivery, validateDelivery, deleteDelivery }
+  if (!delivery) {
+    res.status(404)
+    throw new Error('Delivery not found')
+  }
+
+  res.json(delivery)
+}
+
+export { getDeliveries, createDelivery, validateDelivery, deleteDelivery, getDeliveryById }

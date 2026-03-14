@@ -4,6 +4,7 @@ import {
   createDelivery,
   validateDelivery,
   deleteDelivery,
+  getDeliveryById,
 } from '../controllers/deliveryController.js'
 import { protect } from '../middleware/authMiddleware.js'
 
@@ -17,6 +18,7 @@ router.route('/:id/validate')
   .put(protect, validateDelivery)
 
 router.route('/:id')
+  .get(protect, getDeliveryById)
   .delete(protect, deleteDelivery)
 
 export default router

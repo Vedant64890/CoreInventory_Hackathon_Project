@@ -99,4 +99,16 @@ const deleteReceipt = async (req, res) => {
   res.json({ message: 'Receipt deleted' })
 }
 
-export { getReceipts, createReceipt, validateReceipt, deleteReceipt }
+
+const getReceiptById = async (req, res) => {
+  const receipt = await Receipt.findById(req.params.id)
+    .populate('items.product', 'name sku')
+
+  if (!receipt) {
+    res.status(404)
+    throw new Error('Receipt not found')
+  }
+
+  res.json(receipt)
+}
+export { getReceipts, createReceipt, validateReceipt, deleteReceipt, getReceiptById }

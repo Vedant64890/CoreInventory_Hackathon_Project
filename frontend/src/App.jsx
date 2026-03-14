@@ -12,6 +12,8 @@ import Receipts from './pages/Receipts'
 import Deliveries from './pages/Deliveries'
 import Transfers from './pages/Transfers'
 import Adjustments from './pages/Adjustments'
+import ReceiptDetails from './pages/ReceiptDetails'
+import DeliveryDetails from './pages/DeliveryDetails' 
 
 function App() {
   return (
@@ -52,6 +54,16 @@ function App() {
             }
           />
           <Route
+  path='/receipts/:id'
+  element={
+    <ProtectedRoute>
+      <Layout>
+        <ReceiptDetails />
+      </Layout>
+    </ProtectedRoute>
+  }
+/>
+          <Route
             path='/deliveries'
             element={
               <ProtectedRoute>
@@ -81,6 +93,16 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+  path="/deliveries/:id"
+  element={
+    <ProtectedRoute>
+      <Layout>
+        <DeliveryDetails />
+      </Layout>
+    </ProtectedRoute>
+  }
+/>
           <Route path='*' element={<Navigate to='/' />} />
         </Routes>
       </BrowserRouter>

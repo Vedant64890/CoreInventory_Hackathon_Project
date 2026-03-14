@@ -3,6 +3,7 @@ import API from '../api/axios'
 import StatusBadge from '../components/StatusBadge'
 import toast from 'react-hot-toast'
 import { PlusIcon, CheckIcon } from '@heroicons/react/24/outline'
+import { Link } from 'react-router-dom'
 
 const Receipts = () => {
   const [receipts, setReceipts] = useState([])
@@ -125,7 +126,11 @@ const Receipts = () => {
             ) : (
               receipts.map((receipt) => (
                 <tr key={receipt._id} className='hover:bg-gray-50'>
-                  <td className='px-6 py-4 font-medium text-blue-600'>{receipt.receiptNumber}</td>
+                  <td className='px-6 py-4 font-medium text-blue-600'>
+  <a href={`/receipts/${receipt._id}`} className='hover:underline'>
+    {receipt.receiptNumber}
+  </a>
+</td>
                   <td className='px-6 py-4 text-gray-700'>{receipt.supplier}</td>
                   <td className='px-6 py-4 text-gray-500'>{receipt.items.length} item(s)</td>
                   <td className='px-6 py-4'><StatusBadge status={receipt.status} /></td>
@@ -133,6 +138,12 @@ const Receipts = () => {
                     {new Date(receipt.createdAt).toLocaleDateString()}
                   </td>
                   <td className='px-6 py-4 flex items-center gap-3'>
+                    <Link
+  to={`/receipts/${receipt._id}`}
+  className='text-blue-600 hover:text-blue-800 text-xs font-medium'
+>
+  View
+</Link>
                     {receipt.status !== 'Done' && receipt.status !== 'Canceled' && (
                       <button
                         onClick={() => handleValidate(receipt._id)}
